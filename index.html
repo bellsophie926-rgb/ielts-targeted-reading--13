@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volaria's IELTS 8.0 Advanced Synonym Hunter</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; 
+            background-color: #f4f7f6; 
+            margin: 0; 
+            padding: 20px; 
+            color: #333; 
+        }
+        .container { 
+            max-width: 850px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08); 
+        }
+        h1 { 
+            color: #2c3e50; 
+            text-align: center; 
+            border-bottom: 3px solid #e74c3c; 
+            padding-bottom: 15px; 
+            margin-bottom: 30px;
+        }
+        .category-title {
+            background: #2c3e50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            margin: 40px 0 20px 0;
+            font-size: 20px;
+        }
+        .exercise-box { 
+            margin-bottom: 25px; 
+            padding: 25px; 
+            border: 1px solid #e0e6ed; 
+            border-left: 5px solid #3498db;
+            border-radius: 8px; 
+            background: #fafbfc; 
+        }
+        .question { 
+            font-weight: 700; 
+            margin-bottom: 20px; 
+            font-size: 18px; 
+            color: #1a252f; 
+        }
+        .options { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+        }
+        .option { 
+            padding: 15px 20px; 
+            background: #fff; 
+            border: 2px solid #cbd4db; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            transition: all 0.2s ease; 
+            font-size: 16px;
+        }
+        .option:hover { 
+            border-color: #3498db; 
+            background: #f0f8ff; 
+        }
+        .option.correct { 
+            border-color: #2ecc71; 
+            background: #e8f8f5; 
+            color: #27ae60; 
+            font-weight: bold;
+        }
+        .option.wrong { 
+            border-color: #e74c3c; 
+            background: #fdedec; 
+            color: #c0392b; 
+        }
+        .feedback { 
+            margin-top: 15px; 
+            font-size: 15px; 
+            line-height: 1.6;
+            display: none;
+            padding: 15px;
+            border-radius: 6px;
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 雅思閱讀 8.0+ 專項突破訓練</h1>
+        <p style="text-align: center; color: #7f8c8d; font-size: 16px; margin-bottom: 40px;">
+            為 Volaria 量身打造，涵蓋三大高階替換邏輯，請仔細閱讀並選擇最精準的同義句。
+        </p>
+
+        <div id="quiz-container"></div>
+    </div>
+
+    <script>
+        const questions = [
+            // 第一部分：意群預判與邏輯對應
+            {
+                category: "一、 意群預判與邏輯對應 (Concept Anticipation)",
+                q: "the chronological sequence of technological development (技術發展的時間順序)",
+                options: [
+                    "A. the various stages of modern machinery manufacturing (現代機械製造的各個階段)",
+                    "B. tracing how the equipment evolved from the 18th century to the modern era (追溯設備從18世紀到現代的演變)",
+                    "C. a timeline showing when different scientists made their discoveries (顯示不同科學家何時做出發現的時間軸)"
+                ],
+                answer: 1,
+                explanation: "✅ <b>詳細解析：</b><br>這題考驗的是「抽象概念具體化」的意群預判。<br>• <b>chronological sequence (時間順序)</b> 替換成了具體的動作與時間段：<b>tracing how... from the 18th century to the modern era</b>。<br>• <b>technological development (技術發展)</b> 替換成了具體的物品變化：<b>equipment evolved</b>。<br>選項A缺少了時間順序的邏輯；選項C雖然有時間軸，但主體變成了「科學家」，與「技術/設備」不符。"
+            },
+            {
+                category: "一、 意群預判與邏輯對應 (Concept Anticipation)",
+                q: "reasons for the sudden decline in population (人口/數量突然下降的原因)",
+                options: [
+                    "A. factors explaining why the number of inhabitants plummeted unexpectedly (解釋為何居民數量出乎意料暴跌的因素)",
+                    "B. the impact of a decreasing population on the local environment (人口減少對當地環境的影響)",
+                    "C. causes of the gradual decrease in the survival rate of the species (物種存活率逐漸下降的起因)"
+                ],
+                answer: 0,
+                explanation: "✅ <b>詳細解析：</b><br>考點在於「因果邏輯」與「程度副詞」的精準對應。<br>• <b>reasons (原因)</b> = <b>factors explaining why</b><br>• <b>sudden (突然的)</b> = <b>unexpectedly (出乎意料地)</b><br>• <b>decline (下降)</b> = <b>plummeted (暴跌 - 極佳的高階同義詞)</b><br>選項B將「原因」偷換成了「影響」(impact)；選項C將「突然」(sudden) 偷換成了「逐漸」(gradual)，這是雅思判斷題(T/F/NG)最愛出的陷阱！"
+            },
+            {
+                category: "一、 意群預判與邏輯對應 (Concept Anticipation)",
+                q: "the extensive environmental impact of the new farming method (新農業方法產生廣泛的環境影響)",
+                options: [
+                    "A. how the recently adopted agricultural techniques profoundly altered the surrounding wildlife and waterways (最近採用的農業技術如何深刻地改變了周邊的野生動植物和水道)",
+                    "B. the pollution caused by traditional farming practices across the country (全國傳統農業實踐所造成的污染)",
+                    "C. the farmers' efforts to protect the environment from degradation (農民為保護環境免受退化所做的努力)"
+                ],
+                answer: 0,
+                explanation: "✅ <b>詳細解析：</b><br>8分考生必須具備將「大詞」拆解為「小詞」的能力。<br>• <b>environmental impact (環境影響)</b> 具體化為 <b>altered the surrounding wildlife and waterways (改變了野生動植物和水道)</b>。<br>• <b>extensive (廣泛的)</b> = <b>profoundly (深刻地/深遠地)</b>。<br>• <b>new farming method (新農業方法)</b> = <b>recently adopted agricultural techniques</b>。<br>選項B錯在 traditional (傳統)，與 new 矛盾。"
+            },
+
+            // 第二部分：上下義與詞性大挪移
+            {
+                category: "二、 上下義與詞性轉換 (Hypernyms & Part of Speech Shift)",
+                q: "They made a significant financial investment in the public transit system. (他們對大眾運輸系統進行了重大財務投資。)",
+                options: [
+                    "A. The public transport system became much more expensive to use. (大眾運輸系統變得更昂貴了。)",
+                    "B. The government decided to fund the transportation network heavily. (政府決定為交通網絡提供大量資金。)",
+                    "C. Banks invested their money in private vehicle companies. (銀行將資金投資於私人汽車公司。)"
+                ],
+                answer: 1,
+                explanation: "✅ <b>詳細解析：</b><br>這是標準的<b>「名詞變動詞」</b>(詞性大挪移) 加上 <b>「形容詞變副詞」</b>。<br>• <b>significant financial investment (名詞片語：重大投資)</b> 轉化為動詞結構 <b>to fund ... heavily (大量資助)</b>。<br>• <b>public transit system</b> 替換為同義詞 <b>transportation network</b>。<br>選項A曲解了文意，投資不代表票價變貴。"
+            },
+            {
+                category: "二、 上下義與詞性轉換 (Hypernyms & Part of Speech Shift)",
+                q: "various forms of traditional entertainment (各種形式的傳統娛樂)",
+                options: [
+                    "A. modern digital games and virtual reality experiences (現代數位遊戲和虛擬實境體驗)",
+                    "B. visiting historic monuments and ancient ruins (參觀歷史古蹟和古代廢墟)",
+                    "C. engaging in activities like folk dancing, storytelling, and playing board games (參與如土風舞、說故事和玩桌遊等活動)"
+                ],
+                answer: 2,
+                explanation: "✅ <b>詳細解析：</b><br>這是雅思最愛考的<b>「上下義轉換 (Hypernym to Hyponym)」</b>。<br>• 題目給的是上義詞/概括詞 <b>traditional entertainment (傳統娛樂)</b>。<br>• 文章中絕對找不到 entertainment 這個字，而是會直接給出具體的下義詞/例子：<b>folk dancing, storytelling, playing board games</b>。<br>定位時，大腦必須開啟「聯想模式」，不能死守著 entertainment 找。"
+            },
+            {
+                category: "二、 上下義與詞性轉換 (Hypernyms & Part of Speech Shift)",
+                q: "the extraction of valuable minerals from the earth (從地下提取珍貴礦物)",
+                options: [
+                    "A. mining operations targeting resources like gold, silver, and copper (針對金、銀、銅等資源的採礦作業)",
+                    "B. the process of refining petroleum into gasoline (將石油提煉成汽油的過程)",
+                    "C. evaluating the financial worth of underground assets (評估地下資產的財務價值)"
+                ],
+                answer: 0,
+                explanation: "✅ <b>詳細解析：</b><br>同樣是上下義與詞性轉換的完美結合。<br>• <b>extraction (提取 - 名詞)</b> 替換為 <b>mining operations (採礦作業)</b>。<br>• <b>valuable minerals (珍貴礦物 - 上義詞)</b> 具體化為 <b>resources like gold, silver, and copper (下義詞)</b>。"
+            },
+
+            // 第三部分：正反義與雙重否定
+            {
+                category: "三、 正反義與雙重否定轉換 (Pos/Neg Shift & Double Negatives)",
+                q: "The results of the initial experiment were far from encouraging. (初步實驗的結果一點也不令人鼓舞。)",
+                options: [
+                    "A. The first trial yielded highly promising and positive data. (首次試驗產生了非常有希望和積極的數據。)",
+                    "B. The outcomes of the preliminary test proved to be rather disappointing. (初步測試的結果證明相當令人失望。)",
+                    "C. The researchers were encouraged to conduct further experiments. (研究人員受到鼓勵去進行進一步的實驗。)"
+                ],
+                answer: 1,
+                explanation: "✅ <b>詳細解析：</b><br><b>far from (遠非/一點也不)</b> 是雅思高頻的否定表達。<br>• <b>far from encouraging (不令人鼓舞)</b> 其實就是 <b>disappointing (令人失望)</b> 的正反義轉換。<br>• 同時，<b>initial experiment</b> 替換成了 <b>preliminary test</b>；<b>results</b> 變成了 <b>outcomes</b>。選項C是完全的字面陷阱，看到 encouraged 就選絕對會錯！"
+            },
+            {
+                category: "三、 正反義與雙重否定轉換 (Pos/Neg Shift & Double Negatives)",
+                q: "It is not uncommon for these marine species to adapt rapidly. (這些海洋物種迅速適應的情況並不罕見。)",
+                options: [
+                    "A. Rapid adaptation is actually a frequent occurrence among these sea creatures. (快速適應在這些海洋生物中其實是經常發生的事。)",
+                    "B. These marine species rarely show any signs of quick adaptation. (這些海洋物種很少表現出快速適應的跡象。)",
+                    "C. It is completely impossible for the species to change their habits. (這些物種完全不可能改變牠們的習慣。)"
+                ],
+                answer: 0,
+                explanation: "✅ <b>詳細解析：</b><br><b>「雙重否定表肯定」</b>！<br>• <b>not uncommon (不罕見)</b> = <b>common / frequent occurrence (常見的/經常發生)</b>。<br>• <b>adapt rapidly (動詞+副詞)</b> 轉化為了 <b>rapid adaptation (形容詞+名詞)</b>。<br>這種雙重否定的句子在閱讀填空題和配對題中極度容易造成考生的思維短路。"
+            },
+            {
+                category: "三、 正反義與雙重否定轉換 (Pos/Neg Shift & Double Negatives)",
+                q: "They failed to take into account the psychological cost on the workers. (他們未能將工人的心理代價納入考量。)",
+                options: [
+                    "A. The mental well-being of the employees was completely ignored. (員工的心理健康被完全忽視了。)",
+                    "B. They successfully calculated the emotional burden of the staff. (他們成功計算了員工的情感負擔。)",
+                    "C. The workers were provided with free psychological counseling. (工人們獲得了免費的心理諮商。)"
+                ],
+                answer: 0,
+                explanation: "✅ <b>詳細解析：</b><br>• <b>failed to take into account (未能考慮)</b> 這是一個否定動作，在文中被直接替換成了被動語態的 <b>was completely ignored (被完全忽視)</b>。<br>• <b>psychological cost (心理代價)</b> 換成了 <b>mental well-being (心理健康)</b> 這種正向詞彙的受損。<br>• <b>workers</b> = <b>employees</b>。做這類題目時，一定要把「沒考慮到」直接在腦中翻譯成「被忽略」。"
+            }
+        ];
+
+        const container = document.getElementById('quiz-container');
+        let currentCategory = '';
+
+        questions.forEach((item, index) => {
+            // 插入分類標題
+            if (item.category !== currentCategory) {
+                const catTitle = document.createElement('div');
+                catTitle.className = 'category-title';
+                catTitle.innerText = item.category;
+                container.appendChild(catTitle);
+                currentCategory = item.category;
+            }
+
+            const box = document.createElement('div');
+            box.className = 'exercise-box';
+            
+            const qTitle = document.createElement('div');
+            qTitle.className = 'question';
+            qTitle.innerText = `Q${index + 1}. 對應目標：${item.q}`;
+            box.appendChild(qTitle);
+
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.className = 'feedback';
+
+            item.options.forEach((optText, optIndex) => {
+                const optBtn = document.createElement('div');
+                optBtn.className = 'option';
+                optBtn.innerText = optText;
+                
+                optBtn.onclick = () => {
+                    // 重置所有選項樣式
+                    Array.from(optionsDiv.children).forEach(child => {
+                        child.classList.remove('correct', 'wrong');
+                        child.style.pointerEvents = 'none'; // 點擊後鎖定
+                    });
+                    
+                    feedbackDiv.style.display = 'block'; // 顯示解析
+                    
+                    if (optIndex === item.answer) {
+                        optBtn.classList.add('correct');
+                        feedbackDiv.innerHTML = item.explanation;
+                        feedbackDiv.style.borderLeft = "4px solid #2ecc71";
+                    } else {
+                        optBtn.classList.add('wrong');
+                        // 標記出正確答案
+                        optionsDiv.children[item.answer].classList.add('correct');
+                        feedbackDiv.innerHTML = "❌ <b>答錯囉！請仔細看下方的思維拆解：</b><br><br>" + item.explanation;
+                        feedbackDiv.style.borderLeft = "4px solid #e74c3c";
+                    }
+                };
+                optionsDiv.appendChild(optBtn);
+            });
+
+            box.appendChild(optionsDiv);
+            box.appendChild(feedbackDiv);
+            container.appendChild(box);
+        });
+    </script>
+</body>
+</html>
